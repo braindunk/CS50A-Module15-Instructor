@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Advanced Form with Styling Example</title>
+	<style>
+		label {
+			display: inline-block;
+		}
+    /* appearance: controlling OS-level styling */
+    input.none {
+      -webkit-appearance: none; 
+      appearance: none;
+    }
+
+    /* Taming search boxes */
+    input[type="search"] {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    /* Styling checkboxes and radio buttons */
+    input[type="checkbox"] {
+      -webkit-appearance: none;
+      appearance: none;
+      position: relative;
+      width: 1em;
+      height: 1em;
+      border: 1px solid gray;
+      vertical-align: -2px;
+      color: green;
+    }
+
+    input[type="checkbox"]:before {
+      content: "✔";
+      position: absolute;
+      font-size: 1.2em;
+      right: -1px;
+      top: -0.3em;
+      visibility: hidden;
+    }
+
+    input[type="checkbox"]:checked:before {
+      visibility: visible;
+    }
+
+    input[type="checkbox"]:disabled {
+      border-color: black;
+      background: #ddd;
+      color: gray;
+    }
+     
+
+	</style>
+</head>
+<body>
+
+	<form action="https://formspree.io/ethanw@aol.com" method="POST">
+    <p>
+      <label for="search1">search: </label>
+      <input id="search1" name="search1" type="search">
+    </p>
+    <p>
+      <label for="text1">text: </label>
+      <input class="none" id="text1" name="text1" type="text">
+    </p>
+    <p>
+      <label for="date1">date: </label>
+      <input class="none" id="date1" name="date1" type="datetime-local">
+    </p>
+    <p>
+      <label for="radio1">radio: </label>
+      <input id="radio1" name="radio1" type="radio">
+    </p>
+    <p>
+      <label for="checkbox1a">checkbox A: </label>
+      <input id="checkbox1a" name="checkbox1a" type="checkbox">
+      <label for="checkbox1b">checkbox B: </label>
+      <input id="checkbox1b" name="checkbox1b" type="checkbox">
+    </p>
+    <fieldset>
+      <legend>Fruit preferences</legend>
+
+      <p>
+        <label>
+          <input type="checkbox" name="fruit1" id="fruit1" value="cherry">
+          I like cherry
+        </label>
+      </p>
+      <p>
+        <label>
+          <input type="checkbox" name="fruit2" id="fruit2" value="banana" disabled>
+          I can't like banana
+        </label>
+      </p>
+      <p>
+        <label>
+          <input type="checkbox" name="fruit3" id="fruit3" value="strawberry">
+          I like strawberry
+        </label>
+      </p>
+    </fieldset>
+
+    <p><input class="none" type="submit" value="submit"></p>
+    <p><input class="none" type="button" value="button"></p>
+  </form>
+
+	<p>If you click the "Submit" button, the form-data will be sent to formspree.io.</p>
+
+</body>
+
+</html>

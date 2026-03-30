@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>Simple HTML Form</title>
+        <style>
+            .btn-primary {
+                background-color:green;
+                color:white;
+            }
+            .btn-primary:hover {
+                 color:yellow;   
+            }
+
+            .text-input {
+                font-family: Times, serif;
+                padding:5px;
+                border:1px solid blue;
+                width:300px;
+            }
+        </style>
+    </head>
+    <body>
+        <!-- every web form needs open and closing tag -->
+        <!-- method: post or get are both valid...
+            get method takes user's form entries and puts
+            them into URL, get method not often used
+            post method packages all the form entries into
+            invisible packet to deliver to a server -->
+        <!-- action: URL to send the form entries to -->
+        <form method="post" action="https://formspree.io/ethanw@aol.com">
+            <p>
+                <label for="name">Name</label>
+                <input type="text" class="text-input"
+                    name="name"
+                    id="name"
+                    size="30"
+                    placeholder="Enter your name">
+            </p>
+            
+            <p>
+                <input type="submit" class="btn-primary"
+                    value="Send form">
+                <input type="reset" class="btn-secondary"
+                    value="Clear form">
+            </p>
+        </form>
+    </body>
+</html>

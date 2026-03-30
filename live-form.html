@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Live Form Example</title>
+  <style>
+    label {
+      display:inline-block;
+      width: 200px;
+      text-align: right;
+    }
+    form div {
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Live Form Example</h1>
+  <!-- every interactive web form needs parent form element -->
+  <!-- action defines the url browser sends user-entered data to -->
+  <!-- method defines how it is sent -->
+  <form action="https://formspree.io/f/mkndyrjr" method="POST">
+    <!--  use fieldset to group multiple form controls -->
+    <fieldset>
+      <legend>Personal Info</legend>
+      <div>
+        <!-- every html form control should be set up for accessibility -->
+        <label for="persons_name">Your Name</label>
+        <!-- form control elements have a small vocabulary -->
+        <!-- input is common, and its appearance changes with the type attribute value -->
+        <!-- name attribute has to be included for browser to return user entry to server -->
+        <!-- id attribute is used to associate the related label element via for attr -->
+        <!-- size for input is in characters wide not pixels -->
+        <!-- required will be enforced by the browser -->
+        <!-- placeholder shows a call to action before user populates field with content -->
+        <input type="text" name="persons_name" id="persons_name" size="40" required placeholder="Please enter your name">
+      </div>
+      <div>
+        <label for="street">Street</label>
+        <input type="text" name="street" id="street" size="40" placeholder="Please enter your street">
+      </div>
+      <div>
+        <label for="email">Email</label>
+        <input type="email" name="email" id="email" size="40" placeholder="Please enter your email" required>
+      </div>
+    </fieldset>
+    <!--  use fieldset to group multiple form controls -->
+    <fieldset>
+      <legend>Choices</legend>
+      <!-- select with size 1 is dropdown -->
+      <div>
+        <label for="fruitveg">Favorite Fruit or Veg</label>
+        <select name="fruitveg" id="fruitveg" size="1">
+          <option value="" selected>(select something)</option>
+          <optgroup label="Fruit">
+            <option value="apple">Apple</option>
+            <option value="pear">Pear</option>
+            <option value="orange">Orange</option>
+          </optgroup>
+          <optgroup label="Vegetables">
+            <option value="carrot">Carrot</option>
+            <option value="pepper">Pepper</option>
+            <option value="potato">Potato</option>
+          </optgroup>
+        </select>
+      </div>
+      <!-- datalist -->
+      <div>
+        <label for="cars">Pick a Car</label>
+        <input list="list1" id="cars" name="cars">
+        <datalist id="list1">
+          <option value="Audi"></option>
+          <option value="BMW"></option>
+          <option value="Ford"></option>
+        </datalist>
+      </div>
+      <!-- radio buttons grouped by shared name attr value -->
+      <div aria-label="Favorite Color?">
+        <p>Favorite Color?</p>
+        <label for="choice1a">Red</label>
+        <input type="radio" name="choice1" id="choice1a" value="Red">
+        <label for="choice1b">Blue</label>
+        <input type="radio" name="choice1" id="choice1b" value="Blue">
+        <label for="choice1c">Green</label>
+        <input type="radio" name="choice1" id="choice1c" value="Green">
+      </div>
+      <!-- checkboxes grouped by shared name attr value -->
+      <div aria-label="Favorite Cities?">
+        <p>Favorite Cities?</p>
+        <label for="city1a">San Francisco</label>
+        <input type="checkbox" name="city1" id="city1a" value="San Francisco">
+        <label for="city1b">Los Angeles</label>
+        <input type="checkbox" name="city1" id="city1b" value="Los Angeles">
+        <label for="city1c">Santa Rosa</label>
+        <input type="checkbox" name="city1" id="city1c" value="Santa Rosa">
+      </div>
+    </fieldset>
+    <!--  use fieldset to group multiple form controls -->
+    <fieldset>
+      <legend>Extra Info</legend>
+      <!-- multiline textarea -->
+      <div>
+        <label for="comments">Comments</label>
+        <textarea name="comments" id="comments" rows="3" cols="30">Default text</textarea>
+      </div>
+      <!-- html5 form control elements -->
+      <div>
+        <label for="points">Points</label>
+        <input type="range" name="points" id="points" min="0" max="100" value="50">
+      </div>
+      <div>
+        <label for="birthday">Birthday</label>
+        <input type="date" name="birthday" id="birthday">
+      </div>
+    </fieldset>
+
+    <!-- form controls to submit to server or reset/empty/default the form fields -->
+    <div>
+      <button type="submit">Send the Form!</button>
+      <button type="reset">Clear the Form</button>
+    </div>
+  </form>
+</body>
+
+</html>

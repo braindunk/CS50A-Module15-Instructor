@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Advanced Form Example</title>
+	<style>
+		label {
+			display: inline-block;
+    		width: 120px;
+    		color: #f00;
+    		text-align: right;
+		}
+		textarea {
+			width:50%;
+			height:100px;
+		}
+	</style>
+</head>
+<body>
+
+	<form action="https://formspree.io/ethanw@aol.com" method="POST">
+		<!-- text inputs -->
+		<p>
+			<label for="firstname">First name:</label>
+			<input type="text" name="firstname" value="Web">
+		</p>
+		<p>
+			<label for="lastname">Last name:</label>
+			<input type="text" name="lastname" value="Developer">
+		</p>
+
+		<!-- fieldset, legend + radio inputs -->
+		<fieldset>
+			<legend>Personal information</legend>
+			<p>
+				<input type="radio" name="gender" value="male" checked> Male<br>
+				<input type="radio" name="gender" value="female"> Female<br>
+				<input type="radio" name="gender" value="other"> Other
+			</p>
+			<p>
+				<!-- labels and checkbox inputs -->
+				<label for="ch1">Option 1</label>
+				<input type="checkbox" name="ch1" value="ok">
+				<label for="ch2">Option 2</label>
+				<input type="checkbox" name="ch2" value="yes">
+			</p>
+		</fieldset>
+
+
+		<!-- select, option groups + options -->
+		<select name="dropdown1" size="1">
+			<optgroup label="Fruit">
+				<option value="apple">Apples</option>
+				<option value="pear" selected>Pears</option>
+			</optgroup>
+			<optgroup label="Vegetables">
+				<option value="eggplant">Eggplants</option>
+				<option value="tomato">Tomatoes</option>
+			</optgroup>
+		</select>
+		
+		<select name="dropdown2" size="3" multiple >
+			<optgroup label="Fruit">
+				<option value="apple">Apples</option>
+				<option value="pear" selected>Pears</option>
+			</optgroup>
+			<optgroup label="Vegetables">
+				<option value="eggplant">Eggplants</option>
+				<option value="tomato">Tomatoes</option>
+			</optgroup>
+		</select>
+
+		<!-- html5 datalists -->
+		<p>
+			<label for="choice1">Choices</label>
+			<input list="choices1" name="choice1">
+			<datalist id="choices1">
+				<option value="Apples">
+				<option value="Oranges">
+				<option value="Pears">
+			</datalist>
+		</p>
+
+		<!-- textareas -->
+		<textarea 
+			name="message" 
+			rows="10" 
+			cols="30"
+			placeholder="Type stuff here"></textarea>
+
+		<!-- button -->
+		<button type="button" onclick="alert('Hello!')">
+		Click Me
+	</button>
+		
+		<!-- html5 email -->
+		<p>
+		<label for="email1">Your Email</label>
+		<input type="email" name="email1" placeholder="johndoe@email.com">
+		</p>
+
+		<!-- html5 telephone -->
+		<p>
+		<label for="phone1">Your Phone</label>
+		<input type="tel" name="phone1">
+		</p>
+
+		<!-- html5 url -->
+		<p>
+		<label for="homepage">Your Homepage URL</label>
+		<input type="url" name="homepage">
+		</p>
+
+		<!-- html5 number -->
+		<label for="num1">Quantity</label>
+		<input type="number" name="num1" min="0" max="100" step="10">
+
+		<!-- html5 range -->
+		<label for="points">Points</label>
+		<input type="range" name="points" min="0" max="10">
+
+		<!-- html5 date -->
+		<label for="bday">Birthday</label>
+		<input type="date" name="bday">
+
+		<!-- html5 month -->
+		<label for="bdaymonth">Birthday Month</label>
+		<input type="month" name="bdaymonth">
+
+		<!-- html5 week -->
+		<label for="week1">Pick a Week</label>
+		<input type="week" name="week1">
+
+		<!-- html5 time -->
+		<label for="time1">Pick a Time</label>
+		<input type="time" name="time1">
+
+		<!-- html5 color -->
+		<label for="favcolor">Favorite Color</label>
+		<input type="color" name="favcolor">
+
+		<!-- submit button -->
+		<p>
+		<input type="submit" value="Submit">
+
+		<!-- reset button -->
+		<input type="reset" value="Start Over">
+		</p>
+		
+		<input type="hidden" name="_next" value="https://sp17-cs50a-srjcewilde.c9users.io/module15/form2.html" />
+	</form>
+
+	<p>If you click the "Submit" button, the form-data will be sent to formspree.io.</p>
+
+</body>
+
+</html>

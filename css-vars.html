@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <title>CSS Variables Example</title>
+    <style>
+      /* use the html or :root selector to define vars inherited by all other elements 
+         (makes them available to use anywhere) */
+      
+      :root {
+        --main-color: #ff00ff; /* each css custom property / variable starts with double-dash */
+        --second-color: #00c000; /* names are case-sensitive! */
+      }
+
+      a {
+        color: var(--main-color);
+      }
+
+      a:hover {
+        color: var(--second-color);
+      }
+
+      h2 {
+        background-color: var(--main-color);
+        color: #fff;
+      }
+
+      div.mybox {
+        border: 2px solid var(--second-color); /* can use vars in compound property values */
+      }
+
+
+    </style>
+  </head>
+  <body>
+    <h1>CSS Variables Example</h1>
+    <ol>
+      <li><a href="#">Link 1</a></li>
+      <li><a href="#">Link 2</a></li>
+      <li><a href="#">Link 3</a></li>
+    </ol>
+    <div class="mybox">
+      <h2>Box Heading</h2>
+      <p>Some text and <span>a span.</span></p>
+    </div>
+  </body>
+</html>
